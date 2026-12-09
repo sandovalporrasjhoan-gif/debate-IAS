@@ -1,0 +1,15 @@
+{
+  "name": "debate-ia-simple",
+  "version": "1.0.0",
+  "description": "Aplicación sencilla de debates entre dos participantes Gemini",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
