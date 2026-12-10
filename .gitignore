@@ -1,5 +1,4 @@
-.env/ 
-.env.example/ 
-node_modules/
-
+﻿node_modules/
 .env
+.env.example
+package-lock.json
