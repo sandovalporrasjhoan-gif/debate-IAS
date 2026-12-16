@@ -1,45 +1,250 @@
+
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Debate IA</title>
+
   <style>
-    *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#202938;font:16px Arial,sans-serif}
-    header{background:#fff;border-bottom:1px solid #e4e8ef;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-    h1{font-size:22px;margin:0}header span{font-size:13px;color:#667085}
-    main{max-width:1000px;margin:28px auto;padding:0 18px}.card{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:20px;margin-bottom:18px}
-    h2{font-size:18px;margin:0 0 14px}label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
-    input,select{width:100%;padding:12px;border:1px solid #cfd6e1;border-radius:8px;font-size:15px;background:#fff}
-    .controls{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:end}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    button{border:0;border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer;background:#e9edf4;color:#263244}
-    button.primary{background:#2563eb;color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
-    .status{font-size:13px;color:#667085;margin-top:12px;min-height:18px}
-    .debate{display:grid;grid-template-columns:1fr 1fr;gap:16px}.person h2{margin-bottom:4px}.person .tag{font-size:13px;color:#667085;margin-bottom:14px}
-    .message{white-space:pre-wrap;line-height:1.55;border-top:1px solid #edf0f4;padding:14px 0;color:#344054;min-height:80px}
-    .message:first-of-type{border-top:0}.empty{color:#98a2b3;font-style:italic}
-    #verdict{white-space:pre-wrap;line-height:1.6}.hidden{display:none}
-    @media(max-width:700px){.debate{grid-template-columns:1fr}.controls{grid-template-columns:1fr}header{padding:16px 18px}}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #202938;
+      font: 16px Arial, sans-serif;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e4e8ef;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    header span {
+      font-size: 13px;
+      color: #667085;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e3e8ef;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cfd6e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #e9edf4;
+      color: #263244;
+    }
+
+    button.primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #667085;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+
+    .debate {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .person h2 {
+      margin-bottom: 4px;
+    }
+
+    .person .tag {
+      font-size: 13px;
+      color: #667085;
+      margin-bottom: 14px;
+    }
+
+    .message {
+      white-space: pre-wrap;
+      line-height: 1.55;
+      border-top: 1px solid #edf0f4;
+      padding: 14px 0;
+      color: #344054;
+      min-height: 80px;
+    }
+
+    .message:first-child {
+      border-top: 0;
+    }
+
+    .empty {
+      color: #98a2b3;
+      font-style: italic;
+    }
+
+    @media(max-width: 700px) {
+      .debate {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 16px 18px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header><h1>Debate IA</h1><span>Dos posturas · Un veredicto</span></header>
+
+  <header>
+    <h1>Debate IA</h1>
+    <span>Dos posturas · Debate por rondas</span>
+  </header>
+
   <main>
+
     <section class="card">
       <h2>Nuevo debate</h2>
+
       <div class="controls">
-        <div><label for="topic">Tema del debate</label><input id="topic" maxlength="300" placeholder="Ej. ¿La inteligencia artificial mejora la educación?"></div>
-        <div><label for="rounds">Rondas</label><select id="rounds"><option value="1">1 ronda</option><option value="2">2 rondas</option><option value="3" selected>3 rondas</option><option value="4">4 rondas</option><option value="5">5 rondas</option></select></div>
+
+        <div>
+          <label for="topic">Tema del debate</label>
+          <input
+            id="topic"
+            type="text"
+            maxlength="300"
+            placeholder="Ej. ¿La inteligencia artificial mejora la educación?"
+          >
+        </div>
+
+        <div>
+          <label for="rounds">Rondas</label>
+          <select id="rounds">
+            <option value="1">1 ronda</option>
+            <option value="2">2 rondas</option>
+            <option value="3" selected>3 rondas</option>
+            <option value="4">4 rondas</option>
+            <option value="5">5 rondas</option>
+          </select>
+        </div>
+
       </div>
-      <div class="buttons"><button class="primary" id="start">Iniciar debate</button><button id="stop" disabled>Detener</button><button id="clear">Limpiar</button></div>
-      <div class="status" id="status" role="status">Listo para comenzar.</div>
+
+      <div class="buttons">
+        <button type="button" class="primary" id="start">
+          Iniciar debate
+        </button>
+
+        <button type="button" id="stop" disabled>
+          Detener
+        </button>
+
+        <button type="button" id="clear">
+          Limpiar
+        </button>
+      </div>
+
+      <div class="status" id="status" role="status">
+        Listo para comenzar.
+      </div>
     </section>
+
     <section class="debate">
-      <article class="card person"><h2>Participante 1</h2><div class="tag">A favor</div><div id="pro" class="empty">Aquí aparecerán los argumentos a favor.</div></article>
-      <article class="card person"><h2>Participante 2</h2><div class="tag">En contra</div><div id="con" class="empty">Aquí aparecerán los argumentos en contra.</div></article>
+
+      <article class="card person">
+        <h2>Participante 1</h2>
+        <div class="tag">A favor</div>
+
+        <div id="pro" class="empty" aria-live="polite">
+          Aquí aparecerán los argumentos a favor.
+        </div>
+      </article>
+
+      <article class="card person">
+        <h2>Participante 2</h2>
+        <div class="tag">En contra</div>
+
+        <div id="con" class="empty" aria-live="polite">
+          Aquí aparecerán los argumentos en contra.
+        </div>
+      </article>
+
     </section>
-    <section class="card hidden" id="result"><h2>Veredicto final</h2><div id="verdict"></div></section>
+
   </main>
+
   <script src="app.js" defer></script>
+
 </body>
 </html>
